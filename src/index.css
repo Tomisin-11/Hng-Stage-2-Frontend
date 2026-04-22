@@ -1,0 +1,128 @@
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities; */
+
+/* ── Custom CSS variables for Sage & Earth palette ── */
+:root {
+  --font-display: 'DM Serif Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  /* Light mode */
+  --bg: #f5f3e8;
+  --bg-alt: #eee9d4;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --card-hover: #faf8f0;
+  --border: #d8d2b8;
+  --text: #2a2f25;
+  --text-sub: #5a5a40;
+  --text-muted: #9a9a78;
+  --primary: #829079;
+  --accent: #b9925e;
+  --danger: #b85a40;
+  --input-bg: #faf8f0;
+  --input-border: #c8c2a8;
+  --modal-bg: rgba(30, 33, 25, 0.6);
+  --sidebar-bg: #ede8d4;
+  --shadow: rgba(0, 0, 0, 0.12);
+}
+
+.dark {
+  --bg: #1e2119;
+  --bg-alt: #252b20;
+  --surface: #2a3024;
+  --card: #2a3024;
+  --card-hover: #303828;
+  --border: #3a4434;
+  --text: #ede6b9;
+  --text-sub: #a8a882;
+  --text-muted: #6b6b50;
+  --primary: #829079;
+  --accent: #b9925e;
+  --danger: #c0674a;
+  --input-bg: #232820;
+  --input-border: #3a4434;
+  --modal-bg: rgba(10, 12, 8, 0.85);
+  --sidebar-bg: #1a1f16;
+  --shadow: rgba(0, 0, 0, 0.4);
+}
+
+/* ── Global resets ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s, color 0.3s;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Typography ── */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* ── Animations ── */
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes popIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(12px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+ 
+.animate-fadeSlide  { animation: fadeSlide 0.3s ease both; }
+.animate-slideUp    { animation: slideUp 0.3s ease both; }
+.animate-popIn      { animation: popIn 0.25s ease both; }
+.animate-fadeIn     { animation: fadeIn 0.15s ease both; }
+.animate-toastIn    { animation: toastIn 0.3s ease both; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.5);
+  cursor: pointer;
+}
+
+ :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
